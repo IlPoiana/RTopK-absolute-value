@@ -53,7 +53,7 @@ __global__ void rtopk_kernel(half *data, half *value, int *index, int N, int dim
     max_data = __shfl_sync(0xFFFFFFFF, max_data, 0); //Supported for half and bf16
     min_data = __shfl_sync(0xFFFFFFFF, min_data, 0);
 
-    half mid_data = __float2half(__half2float(max_data) + __half2float(min_data) / 2);//Kept in float to avoid overflow
+    half mid_data = __float2half((__half2float(max_data) + __half2float(min_data)) / 2);//Kept in float to avoid overflow
 
     int count;
 
@@ -187,7 +187,7 @@ __global__ void rtopk_abs_noshared_kernel(half *data, half *value, int *index, i
     max_data = __shfl_sync(0xFFFFFFFF, max_data, 0);
     min_data = __shfl_sync(0xFFFFFFFF, min_data, 0);
 
-    half mid_data = __float2half(__half2float(max_data) + __half2float(min_data) / 2);//Kept in float to avoid overflow
+    half mid_data = __float2half((__half2float(max_data) + __half2float(min_data)) / 2);//Kept in float to avoid overflow
 
     int count;
 
@@ -322,7 +322,7 @@ __global__ void rtopk_abs_index_kernel(half *data, half *value, int *index, int 
     max_data = __shfl_sync(0xFFFFFFFF, max_data, 0);
     min_data = __shfl_sync(0xFFFFFFFF, min_data, 0);
 
-    half mid_data = __float2half(__half2float(max_data) + __half2float(min_data) / 2);//Kept in float to avoid overflow
+    half mid_data = __float2half((__half2float(max_data) + __half2float(min_data)) / 2);//Kept in float to avoid overflow
 
     int count;
 
@@ -460,7 +460,7 @@ __global__ void rtopk_abs_index_sorted_kernel(half *data, half *value, int *inde
     max_data = __shfl_sync(0xFFFFFFFF, max_data, 0);
     min_data = __shfl_sync(0xFFFFFFFF, min_data, 0);
 
-    half mid_data = __float2half(__half2float(max_data) + __half2float(min_data) / 2);//Kept in float to avoid overflow
+    half mid_data = __float2half((__half2float(max_data) + __half2float(min_data)) / 2);//Kept in float to avoid overflow
 
     int count;
 
@@ -601,7 +601,7 @@ __global__ void rtopk_abs_index_kernel(half *data, half *value, int *index, int 
     max_data = __shfl_sync(0xFFFFFFFF, max_data, 0);
     min_data = __shfl_sync(0xFFFFFFFF, min_data, 0);
 
-    half mid_data = __float2half(__half2float(max_data) + __half2float(min_data) / 2);//Kept in float to avoid overflow
+    half mid_data = __float2half((__half2float(max_data) + __half2float(min_data)) / 2);//Kept in float to avoid overflow
 
     int count;
 
@@ -765,7 +765,7 @@ __global__ void rtopk_kernel(nv_bfloat16 *data, nv_bfloat16 *value, int *index, 
     max_data = __shfl_sync(0xFFFFFFFF, max_data, 0); //Supported for half and bf16
     min_data = __shfl_sync(0xFFFFFFFF, min_data, 0);
 
-    nv_bfloat16 mid_data = __float2bfloat16(__bfloat162float(max_data) + __bfloat162float(min_data) / 2);//Kept in float to avoid overflow
+    nv_bfloat16 mid_data = __float2bfloat16((__bfloat162float(max_data) + __bfloat162float(min_data)) / 2);//Kept in float to avoid overflow
 
     int count;
 
@@ -899,7 +899,7 @@ __global__ void rtopk_abs_noshared_kernel(nv_bfloat16 *data, nv_bfloat16 *value,
     max_data = __shfl_sync(0xFFFFFFFF, max_data, 0);
     min_data = __shfl_sync(0xFFFFFFFF, min_data, 0);
 
-    nv_bfloat16 mid_data = __float2bfloat16(__bfloat162float(max_data) + __bfloat162float(min_data) / 2);//Kept in float to avoid overflow
+    nv_bfloat16 mid_data = __float2bfloat16((__bfloat162float(max_data) + __bfloat162float(min_data)) / 2);//Kept in float to avoid overflow
 
     int count;
 
